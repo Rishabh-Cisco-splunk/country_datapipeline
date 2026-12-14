@@ -1,0 +1,7 @@
+requests
+beautifulsoup4
+pandas
+fastapi
+pydantic>=2,<3
+uvicorn
+matplotlib
