@@ -7,9 +7,7 @@ the database. The client turns the response into a table, a CSV and a plot.
 
 ## Phase 1: Set up Python
 
-Open the repository root in VS Code and choose **Terminal > New Terminal**.
-The database, CSV and chart are generated locally in Phases 3, 5 and 6;
-they are not included in the repository.
+Open this `project` folder in VS Code and choose **Terminal > New Terminal**.
 Use Python 3.10 or newer. A virtual environment keeps packages local to this
 project. Create it once; activate it each time you open a new terminal.
 
