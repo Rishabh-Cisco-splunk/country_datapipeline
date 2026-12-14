@@ -167,24 +167,4 @@ logarithmic above 10,000 people and 100 square km. This keeps zero visible
 and lets small and large countries share a chart. Similar points can overlap.
 Run the client again after API changes. Stop Uvicorn with Ctrl+C when done.
 
-## Final checklist
 
-- [ ] The scraper prints 20 distinct records, from Andorra to Belgium.
-- [ ] SQLite has 20 rows with `name` as its primary key.
-- [ ] All five Swagger operations work and the test country is removed.
-- [ ] The client prints the API records and writes 20 CSV rows plus the header `name,capital,population,area`.
-- [ ] The PNG opens with the title **Population vs Area of Countries**, labeled axes and gridlines.
-
-## Troubleshooting
-
-- **HTTP timeout or missing field:** check connectivity and compare the
-  failing record's HTML with the selectors before retrying the import.
-- **Connection refused:** keep terminal 1 running on port 8000. If the
-  port is occupied, stop your previous server before restarting it.
-- **422:** check Swagger's `detail` field. Send JSON numbers without quotes,
-  include all required fields and omit `name` from PUT bodies.
-- **500:** inspect the server terminal for SQLite errors. Check write
-  access and close any editor holding an open database transaction.
-- **CSV permission denied:** close the file in Excel and rerun the client.
-- **Capital appears blank on CSV reload:** pandas interprets `None` as a
-  missing value by default. Use `pd.read_csv("exported_countries.csv", keep_default_na=False)`.
